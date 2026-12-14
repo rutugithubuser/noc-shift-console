@@ -15,6 +15,7 @@ from .worker import run_worker
 from .loaders import load_cells, load_maintenance
 from .incidents import find_incidents
 from .sleeping import find_sleeping
+from .export import build_grid, build_traffic, suspect_series, add_iso
 from .metrics import compute_metrics
 
 log = get_logger()
@@ -95,8 +96,11 @@ def main():
     m["sleeping_cells"] = [s["cell_id"] for s in sleeping]
 
     OUT_DIR.mkdir(exist_ok=True)
-    (OUT_DIR / "sleeping.json").write_text(json.dumps(sleeping, indent=2))
-    (OUT_DIR / "incidents.json").write_text(json.dumps(incidents, indent=2))
+    (OUT_DIR / "grid.json").write_text(json.dumps(build_grid(readings, cells, sleeping)))
+    (OUT_DIR / "traffic.json").write_text(json.dumps(build_traffic(readings)))
+    (OUT_DIR / "sleeping.json").write_text(json.dumps(suspect_series(readings, sleeping), indent=2))
+    (OUT_DIR / "incidents.json").write_text(json.dumps(add_iso(incidents), indent=2))
+    log.info("console files written to %s", OUT_DIR)
     summary = {**m, "workers": args.workers, "rows_read": total, "clean_readings": clean,
                "duplicates": stats["duplicates"], "too_late": stats["too_late"],
                "seconds": round(secs, 2), "rows_per_sec": round(total / secs)}
