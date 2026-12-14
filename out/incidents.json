@@ -1,0 +1,414 @@
+[
+  {
+    "site": "MH9802",
+    "first": 19,
+    "last": 30,
+    "cells": [
+      "MH9802-1"
+    ],
+    "start": 1796607300,
+    "end": 1796610900,
+    "minutes": 60,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T01:35Z",
+    "end_iso": "2026-12-07T02:35Z"
+  },
+  {
+    "site": "MH5816",
+    "first": 20,
+    "last": 26,
+    "cells": [
+      "MH5816-1"
+    ],
+    "start": 1796607600,
+    "end": 1796609700,
+    "minutes": 35,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T01:40Z",
+    "end_iso": "2026-12-07T02:15Z"
+  },
+  {
+    "site": "MH6586",
+    "first": 27,
+    "last": 31,
+    "cells": [
+      "MH6586-2"
+    ],
+    "start": 1796609700,
+    "end": 1796611200,
+    "minutes": 25,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T02:15Z",
+    "end_iso": "2026-12-07T02:40Z"
+  },
+  {
+    "site": "MH1106",
+    "first": 48,
+    "last": 57,
+    "cells": [
+      "MH1106-1",
+      "MH1106-2",
+      "MH1106-3"
+    ],
+    "start": 1796616000,
+    "end": 1796619000,
+    "minutes": 50,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T04:00Z",
+    "end_iso": "2026-12-07T04:50Z"
+  },
+  {
+    "site": "MH4652",
+    "first": 76,
+    "last": 90,
+    "cells": [
+      "MH4652-1",
+      "MH4652-2"
+    ],
+    "start": 1796624400,
+    "end": 1796628900,
+    "minutes": 75,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T06:20Z",
+    "end_iso": "2026-12-07T07:35Z"
+  },
+  {
+    "site": "MH1311",
+    "first": 120,
+    "last": 124,
+    "cells": [
+      "MH1311-3"
+    ],
+    "start": 1796637600,
+    "end": 1796639100,
+    "minutes": 25,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T10:00Z",
+    "end_iso": "2026-12-07T10:25Z"
+  },
+  {
+    "site": "MH9505",
+    "first": 185,
+    "last": 191,
+    "cells": [
+      "MH9505-3"
+    ],
+    "start": 1796657100,
+    "end": 1796659200,
+    "minutes": 35,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T15:25Z",
+    "end_iso": "2026-12-07T16:00Z"
+  },
+  {
+    "site": "MH7696",
+    "first": 198,
+    "last": 200,
+    "cells": [
+      "MH7696-1"
+    ],
+    "start": 1796661000,
+    "end": 1796661900,
+    "minutes": 15,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T16:30Z",
+    "end_iso": "2026-12-07T16:45Z"
+  },
+  {
+    "site": "MH7015",
+    "first": 213,
+    "last": 232,
+    "cells": [
+      "MH7015-1",
+      "MH7015-2",
+      "MH7015-3"
+    ],
+    "start": 1796665500,
+    "end": 1796671500,
+    "minutes": 100,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T17:45Z",
+    "end_iso": "2026-12-07T19:25Z"
+  },
+  {
+    "site": "MH4180",
+    "first": 246,
+    "last": 251,
+    "cells": [
+      "MH4180-1",
+      "MH4180-2",
+      "MH4180-3"
+    ],
+    "start": 1796675400,
+    "end": 1796677200,
+    "minutes": 30,
+    "planned": true,
+    "ticket": "CHG-18064",
+    "start_iso": "2026-12-07T20:30Z",
+    "end_iso": "2026-12-07T21:00Z"
+  },
+  {
+    "site": "MH8702",
+    "first": 248,
+    "last": 262,
+    "cells": [
+      "MH8702-1",
+      "MH8702-2",
+      "MH8702-3"
+    ],
+    "start": 1796676000,
+    "end": 1796680500,
+    "minutes": 75,
+    "planned": true,
+    "ticket": "CHG-46364",
+    "start_iso": "2026-12-07T20:40Z",
+    "end_iso": "2026-12-07T21:55Z"
+  },
+  {
+    "site": "MH5817",
+    "first": 256,
+    "last": 259,
+    "cells": [
+      "MH5817-3"
+    ],
+    "start": 1796678400,
+    "end": 1796679600,
+    "minutes": 20,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T21:20Z",
+    "end_iso": "2026-12-07T21:40Z"
+  },
+  {
+    "site": "MH7893",
+    "first": 261,
+    "last": 266,
+    "cells": [
+      "MH7893-1",
+      "MH7893-2",
+      "MH7893-3"
+    ],
+    "start": 1796679900,
+    "end": 1796681700,
+    "minutes": 30,
+    "planned": true,
+    "ticket": "CHG-34941",
+    "start_iso": "2026-12-07T21:45Z",
+    "end_iso": "2026-12-07T22:15Z"
+  },
+  {
+    "site": "MH7699",
+    "first": 266,
+    "last": 274,
+    "cells": [
+      "MH7699-3"
+    ],
+    "start": 1796681400,
+    "end": 1796684100,
+    "minutes": 45,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T22:10Z",
+    "end_iso": "2026-12-07T22:55Z"
+  },
+  {
+    "site": "MH6439",
+    "first": 283,
+    "last": 290,
+    "cells": [
+      "MH6439-3"
+    ],
+    "start": 1796686500,
+    "end": 1796688900,
+    "minutes": 40,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-07T23:35Z",
+    "end_iso": "2026-12-08T00:15Z"
+  },
+  {
+    "site": "MH2883",
+    "first": 353,
+    "last": 360,
+    "cells": [
+      "MH2883-2"
+    ],
+    "start": 1796707500,
+    "end": 1796709900,
+    "minutes": 40,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T05:25Z",
+    "end_iso": "2026-12-08T06:05Z"
+  },
+  {
+    "site": "MH8505",
+    "first": 361,
+    "last": 373,
+    "cells": [
+      "MH8505-1",
+      "MH8505-2",
+      "MH8505-3"
+    ],
+    "start": 1796709900,
+    "end": 1796713800,
+    "minutes": 65,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T06:05Z",
+    "end_iso": "2026-12-08T07:10Z"
+  },
+  {
+    "site": "MH4939",
+    "first": 389,
+    "last": 393,
+    "cells": [
+      "MH4939-3"
+    ],
+    "start": 1796718300,
+    "end": 1796719800,
+    "minutes": 25,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T08:25Z",
+    "end_iso": "2026-12-08T08:50Z"
+  },
+  {
+    "site": "MH5945",
+    "first": 424,
+    "last": 429,
+    "cells": [
+      "MH5945-2"
+    ],
+    "start": 1796728800,
+    "end": 1796730600,
+    "minutes": 30,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T11:20Z",
+    "end_iso": "2026-12-08T11:50Z"
+  },
+  {
+    "site": "MH1347",
+    "first": 444,
+    "last": 462,
+    "cells": [
+      "MH1347-2",
+      "MH1347-3"
+    ],
+    "start": 1796734800,
+    "end": 1796740500,
+    "minutes": 95,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T13:00Z",
+    "end_iso": "2026-12-08T14:35Z"
+  },
+  {
+    "site": "MH5373",
+    "first": 456,
+    "last": 458,
+    "cells": [
+      "MH5373-3"
+    ],
+    "start": 1796738400,
+    "end": 1796739300,
+    "minutes": 15,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T14:00Z",
+    "end_iso": "2026-12-08T14:15Z"
+  },
+  {
+    "site": "MH8968",
+    "first": 483,
+    "last": 487,
+    "cells": [
+      "MH8968-2"
+    ],
+    "start": 1796746500,
+    "end": 1796748000,
+    "minutes": 25,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T16:15Z",
+    "end_iso": "2026-12-08T16:40Z"
+  },
+  {
+    "site": "MH2951",
+    "first": 515,
+    "last": 519,
+    "cells": [
+      "MH2951-1",
+      "MH2951-2",
+      "MH2951-3"
+    ],
+    "start": 1796756100,
+    "end": 1796757600,
+    "minutes": 25,
+    "planned": false,
+    "ticket": null,
+    "start_iso": "2026-12-08T18:55Z",
+    "end_iso": "2026-12-08T19:20Z"
+  },
+  {
+    "site": "MH9044",
+    "first": 531,
+    "last": 541,
+    "cells": [
+      "MH9044-1",
+      "MH9044-2",
+      "MH9044-3"
+    ],
+    "start": 1796760900,
+    "end": 1796764200,
+    "minutes": 55,
+    "planned": true,
+    "ticket": "CHG-89616",
+    "start_iso": "2026-12-08T20:15Z",
+    "end_iso": "2026-12-08T21:10Z"
+  },
+  {
+    "site": "MH7751",
+    "first": 536,
+    "last": 546,
+    "cells": [
+      "MH7751-1",
+      "MH7751-2",
+      "MH7751-3"
+    ],
+    "start": 1796762400,
+    "end": 1796765700,
+    "minutes": 55,
+    "planned": true,
+    "ticket": "CHG-99665",
+    "start_iso": "2026-12-08T20:40Z",
+    "end_iso": "2026-12-08T21:35Z"
+  },
+  {
+    "site": "MH7461",
+    "first": 539,
+    "last": 553,
+    "cells": [
+      "MH7461-1",
+      "MH7461-2",
+      "MH7461-3"
+    ],
+    "start": 1796763300,
+    "end": 1796767800,
+    "minutes": 75,
+    "planned": true,
+    "ticket": "CHG-55914",
+    "start_iso": "2026-12-08T20:55Z",
+    "end_iso": "2026-12-08T22:10Z"
+  }
+]

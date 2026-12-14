@@ -1,0 +1,9 @@
+{
+  "lines": [
+    "The network carried 71,161.63 GB over 48 hours across 480 cells (mean PRB 42.08%).",
+    "20 unplanned incidents. Longest: site MH7015 (100 min from 07 Dec 23:15 IST). Widest: site MH7015 with 3 cells down.",
+    "6 outages were planned work inside approved windows (CHG-18064, CHG-46364, CHG-34941, CHG-89616, CHG-99665, CHG-55914).",
+    "5 sleeping cells on day 2 - up but carrying nothing while busy yesterday: MH3254-3 (245 min), MH9724-1 (220 min), MH5946-2 (180 min), MH2948-3 (170 min), MH2139-1 (165 min). Suggest a remote reset and a check with the field team.",
+    "Late collector data applied: 95 rows (66 filled gaps, 29 replaced)."
+  ]
+}

@@ -5,14 +5,21 @@ Run:  python api/app.py      (after:  python -m pipeline.run --workers 4)
 import json
 import logging
 from pathlib import Path
-from flask import Flask, jsonify, abort
+from flask import Flask, jsonify, abort, send_from_directory
 
 from ai import generate_summary
 
 OUT_DIR = Path(__file__).resolve().parent.parent / "out"
 FILES = {"summary", "incidents", "sleeping", "grid", "traffic", "handover"}
 
-app = Flask(__name__)
+DIST = Path(__file__).resolve().parent.parent / "web" / "dist"
+app = Flask(__name__, static_folder=str(DIST), static_url_path="")
+
+
+@app.get("/")
+def index():
+    return send_from_directory(DIST, "index.html")
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s [api] %(message)s")
 log = logging.getLogger("api")
 

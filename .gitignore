@@ -1,5 +1,7 @@
 data/
-out/
+out/checkpoint.pkl
+out/pipeline.log
+out/ai_summary.json
 __pycache__/
 venv/
 node_modules/
