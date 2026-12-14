@@ -1,14 +1,48 @@
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 import HandoverNote from './HandoverNote'
 import TrafficChart from './TrafficChart'
 import { toIST } from '../api'
 
-function Kpi({ icon, label, value, note, tone, onClick }) {
+// Counts a number up from 0 when the page opens
+function useCountUp(target, ms = 900) {
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    let raf, t0
+    const step = (t) => {
+      t0 = t0 || t
+      const p = Math.min((t - t0) / ms, 1)
+      setV(target * (1 - Math.pow(1 - p, 3)))   // ease-out
+      if (p < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [target, ms])
+  return v
+}
+
+function Kpi({ icon, label, value, decimals = 0, suffix = '', note, tone, onClick }) {
+  const ref = useRef(null)
+  const n = useCountUp(value)
+  const shown = n.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix
+
+  // 3D tilt: rotate the card towards the mouse
+  function tilt(e) {
+    const r = ref.current.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    ref.current.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`
+    ref.current.style.setProperty('--mx', `${(x + 0.5) * 100}%`)   // glow follows the mouse
+    ref.current.style.setProperty('--my', `${(y + 0.5) * 100}%`)
+  }
+  const reset = () => { ref.current.style.transform = '' }
+
   return (
-    <button className={`kpi ${tone || ''}`} onClick={onClick} disabled={!onClick}>
+    <button ref={ref} className={`kpi ${tone || ''}`} onClick={onClick} onMouseMove={tilt} onMouseLeave={reset}
+      style={{ cursor: onClick ? 'pointer' : 'default' }}>
       <span className="kpi-icon"><Icon name={icon} /></span>
       <span className="kpi-label">{label}</span>
-      <span className="kpi-value">{value}</span>
+      <span className="kpi-value">{shown}</span>
       <span className="kpi-note">{note}{onClick && <Icon name="arrow" size={14} />}</span>
     </button>
   )
@@ -27,11 +61,11 @@ export default function Overview({ data, go, onOpen }) {
           note={`+ ${summary.incidents - summary.unplanned_incidents} planned`} onClick={() => go('incidents')} />
         <Kpi icon="sleeping" label="Sleeping cells" value={sleeping.length} tone="sleep"
           note="up, but serving nobody" onClick={() => go('sleeping')} />
-        <Kpi icon="traffic" label="Traffic carried" value={`${Math.round(summary.total_gb).toLocaleString('en-IN')} GB`}
+        <Kpi icon="traffic" label="Traffic carried" value={Math.round(summary.total_gb)} suffix=" GB"
           note={`${summary.total_gb.toLocaleString('en-IN')} GB exact`} tone="info" />
-        <Kpi icon="gauge" label="Mean PRB load" value={`${summary.mean_prb}%`}
+        <Kpi icon="gauge" label="Mean PRB load" value={summary.mean_prb} decimals={2} suffix="%"
           note="how full the cells were" tone="ok" />
-        <Kpi icon="check" label="Clean readings" value={summary.clean_readings.toLocaleString('en-IN')}
+        <Kpi icon="check" label="Clean readings" value={summary.clean_readings}
           note={`${summary.duplicates.toLocaleString('en-IN')} duplicates removed`} onClick={() => go('pipeline')} />
       </div>
 

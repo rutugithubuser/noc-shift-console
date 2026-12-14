@@ -1,5 +1,6 @@
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { toIST } from '../api'
+import { CHART } from '../theme'
 
 function TipBox({ active, payload, label }) {
   if (!active || !payload?.length) return null
@@ -32,18 +33,18 @@ export default function TrafficChart({ traffic, incidents }) {
         <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="trafficFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity={0.45} />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity={0} />
+              <stop offset="0%" stopColor={CHART.trafficFill} stopOpacity={0.55} />
+              <stop offset="100%" stopColor={CHART.traffic} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#1e293b" vertical={false} />
-          <XAxis dataKey="label" interval={47} tick={{ fill: '#94a3b8', fontSize: 11 }} tickLine={false} axisLine={{ stroke: '#1e293b' }} />
-          <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} width={40} tickLine={false} axisLine={false} />
+          <CartesianGrid stroke={CHART.grid} vertical={false} />
+          <XAxis dataKey="label" interval={47} tick={{ fill: CHART.tick, fontSize: 11 }} tickLine={false} axisLine={{ stroke: CHART.grid }} />
+          <YAxis tick={{ fill: CHART.tick, fontSize: 11 }} width={40} tickLine={false} axisLine={false} />
           <Tooltip content={<TipBox />} />
           {unplanned.map((i) => (
-            <ReferenceLine key={i.site + i.start} x={toIST(i.start_iso)} stroke="#f43f5e" strokeOpacity={0.5} strokeDasharray="3 3" />
+            <ReferenceLine key={i.site + i.start} x={toIST(i.start_iso)} stroke={CHART.incident} strokeOpacity={0.55} strokeDasharray="3 3" />
           ))}
-          <Area type="monotone" dataKey="gb" stroke="#38bdf8" fill="url(#trafficFill)" strokeWidth={2} />
+          <Area type="monotone" dataKey="gb" stroke={CHART.traffic} fill="url(#trafficFill)" strokeWidth={2.5} animationDuration={1200} />
         </AreaChart>
       </ResponsiveContainer>
     </section>

@@ -3,12 +3,12 @@ import { toIST } from '../api'
 
 // One column per 5-minute interval, one row per cell
 const STATUS = {
-  U: { name: 'Up', color: '#15803d' },
+  U: { name: 'Up', color: '#22a06b' },
   P: { name: 'Partly up', color: '#eab308' },
   D: { name: 'Down', color: '#f43f5e' },
   S: { name: 'Sleeping', color: '#a855f7' },
-  M: { name: 'No data (missing row)', color: '#334155' },
-  X: { name: 'Decommissioned', color: '#0b1220' },
+  M: { name: 'No data (missing row)', color: '#94a3b855' },
+  X: { name: 'Decommissioned', color: '#6b6b80' },
 }
 const COL_W = 2
 const ROW_H = 3
@@ -44,7 +44,7 @@ export default function CellMap({ grid, focus, onClearFocus }) {
         ctx.fillRect(i * COL_W, r * rowH, COL_W, rowH - 1)
       }
     })
-    ctx.fillStyle = '#e2e8f0aa'                   // day 2 starts at interval 288
+    ctx.fillStyle = '#ffffffcc'                   // day 2 starts at interval 288
     ctx.fillRect(288 * COL_W, 0, 1, height)
     if (focus) {                                  // outline the incident window
       const a = toIdx(focus.start), b = toIdx(focus.end)
@@ -90,7 +90,7 @@ export default function CellMap({ grid, focus, onClearFocus }) {
 
       <div className="legend">
         {Object.entries(STATUS).map(([k, s]) => (
-          <span key={k}><i style={{ background: s.color, outline: k === 'X' ? '1px solid #334155' : 'none' }} />{s.name}</span>
+          <span key={k}><i style={{ background: s.color, outline: 'none' }} />{s.name}</span>
         ))}
         <span><i className="day-line" />Day 2 starts</span>
       </div>

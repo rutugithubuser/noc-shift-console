@@ -1,6 +1,7 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceArea, CartesianGrid } from 'recharts'
 import { toIST } from '../api'
 import Icon from './Icon'
+import { CHART } from '../theme'
 
 function Check({ children }) {
   return <li><span className="tick"><Icon name="check" size={14} /></span>{children}</li>
@@ -53,14 +54,14 @@ export default function SleepingCells({ sleeping }) {
               </div>
               <ResponsiveContainer width="100%" height={190}>
                 <LineChart data={s.series} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="#1e293b" vertical={false} />
-                  <XAxis dataKey="t" interval={47} tick={{ fill: '#94a3b8', fontSize: 11 }} tickLine={false} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} width={34} tickLine={false} axisLine={false} />
-                  <Tooltip contentStyle={{ background: '#0f172a', border: '1px solid #334155', borderRadius: 8 }}
+                  <CartesianGrid stroke={CHART.grid} vertical={false} />
+                  <XAxis dataKey="t" interval={47} tick={{ fill: CHART.tick, fontSize: 11 }} tickLine={false} />
+                  <YAxis tick={{ fill: CHART.tick, fontSize: 11 }} width={34} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ background: 'var(--glass-solid)', border: '1px solid var(--line-2)', borderRadius: 10, color: 'var(--text)' }}
                     labelFormatter={(t) => `${t} UTC`} />
-                  <ReferenceArea x1={s.chart_window[0]} x2={s.chart_window[1]} fill="#a855f7" fillOpacity={0.15} />
-                  <Line type="monotone" dataKey="yesterday_users" name="Users yesterday" stroke="#64748b" dot={false} strokeDasharray="4 3" />
-                  <Line type="monotone" dataKey="today_users" name="Users today" stroke="#a855f7" dot={false} strokeWidth={2} />
+                  <ReferenceArea x1={s.chart_window[0]} x2={s.chart_window[1]} fill={CHART.today} fillOpacity={0.15} />
+                  <Line type="monotone" dataKey="yesterday_users" name="Users yesterday" stroke={CHART.yesterday} dot={false} strokeDasharray="4 3" />
+                  <Line type="monotone" dataKey="today_users" name="Users today" stroke={CHART.today} dot={false} strokeWidth={2.5} />
                 </LineChart>
               </ResponsiveContainer>
               <p className="muted small">Day 2, times in UTC (IST = UTC + 5:30).</p>

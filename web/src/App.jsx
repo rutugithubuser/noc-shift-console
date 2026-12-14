@@ -6,6 +6,7 @@ import Incidents from './components/Incidents'
 import CellMap from './components/CellMap'
 import SleepingCells from './components/SleepingCells'
 import PipelinePage from './components/PipelinePage'
+import { useTheme } from './theme'
 import './App.css'
 
 // Every page: id, sidebar label, icon, and one line that tells the user what they are looking at
@@ -27,6 +28,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [page, setPage] = useState('overview')
   const [focus, setFocus] = useState(null)    // incident opened on the cell map
+  const [theme, setTheme] = useTheme()
 
   useEffect(() => {
     Promise.all(['summary', 'incidents', 'sleeping', 'grid', 'traffic', 'handover'].map(getJson))
@@ -84,6 +86,14 @@ export default function App() {
           <span>07 Dec 05:30 → 09 Dec 05:30 IST</span>
           <span className="label">Network</span>
           <span>480 cells · 160 sites</span>
+          <span className="label">Theme</span>
+          <div className="theme-switch">
+            {['light', 'dark', 'system'].map((t) => (
+              <button key={t} className={theme === t ? 'active' : ''} onClick={() => setTheme(t)}>
+                {t[0].toUpperCase() + t.slice(1)}
+              </button>
+            ))}
+          </div>
         </div>
       </aside>
 
