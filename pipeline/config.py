@@ -22,7 +22,7 @@ BATCH_SIZE = 2000                      # rows sent to a worker at a time
 PRB_RATIO_VENDORS = {"CHARLIE"}
 
 # R5: how many DOWN intervals in a row make an incident
-MIN_DOWN_INTERVALS = 2
+MIN_DOWN_INTERVALS = 2          # change request: now 3 (pass --min-down 3)
 
 # Sleeping cell (our own method):
 # available + zero traffic + zero users for a long stretch, at a time of day

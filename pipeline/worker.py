@@ -1,5 +1,5 @@
 """Worker process: dedupes rows (R1), closes intervals after the late limit (R2),
-then turns each closed reading into clean numbers (R3 traffic, R7 PRB).
+then turns each cell's closed rows into clean numbers (R3 traffic, R7 PRB).
 
 Each worker owns a fixed set of sites, so all cells of a site land in the same worker.
 Rows wait in a small 'pending' buffer per cell. When the newest timestamp seen is more than
@@ -26,14 +26,34 @@ def clean_prb(raw, vendor):
     return value
 
 
+def clean_cell(raw, vendor):
+    """Turn one cell's deduped raw rows {idx: (seq, row)} into clean readings, oldest first.
+
+    clean reading = [avail_sec, volume_bytes, prb_pct, rrc_conn, drop_calls, call_attempts]
+    Kept as its own function so late rows (change request) can re-clean only the cells they touch.
+    """
+    done, last_counter = {}, None
+    for idx in sorted(raw):
+        r = raw[idx][1]
+        counter = int(r[3])
+        if last_counter is None:
+            volume = 0                             # first reading counts as zero (R3)
+        elif counter >= last_counter:
+            volume = counter - last_counter
+        else:
+            volume = counter                       # counter went down = cell restarted
+        last_counter = counter
+        done[idx] = [int(r[8]), volume, clean_prb(r[4], vendor), float(r[5]), int(r[6]), int(r[7])]
+    return done
+
+
 class CellState:
     """Everything one worker remembers about one cell."""
 
     def __init__(self, vendor):
         self.vendor = vendor
-        self.pending = {}        # interval index -> (ingest_seq, row)
-        self.done = {}           # interval index -> clean reading
-        self.last_counter = None # previous dl_bytes_total in time order (R3)
+        self.pending = {}        # interval index -> (ingest_seq, row), still open
+        self.done = {}           # interval index -> (ingest_seq, row), closed
 
     def add(self, idx, seq, row):
         """Keep the row with the highest ingest_seq (R1). Returns True if a duplicate was seen."""
@@ -44,20 +64,9 @@ class CellState:
         return True
 
     def flush(self, upto_idx):
-        """Close every pending interval with index < upto_idx, oldest first."""
-        for idx in sorted(i for i in self.pending if i < upto_idx):
-            _, r = self.pending.pop(idx)
-            counter = int(r[3])
-            if self.last_counter is None:
-                volume = 0                         # first reading counts as zero
-            elif counter >= self.last_counter:
-                volume = counter - self.last_counter
-            else:
-                volume = counter                   # counter went down = cell restarted
-            self.last_counter = counter
-            # clean reading: [avail_sec, volume_bytes, prb_pct, rrc_conn, drop_calls, call_attempts]
-            self.done[idx] = [int(r[8]), volume, clean_prb(r[4], self.vendor),
-                              float(r[5]), int(r[6]), int(r[7])]
+        """Close every pending interval with index < upto_idx (R2: nothing more can arrive)."""
+        for idx in [i for i in self.pending if i < upto_idx]:
+            self.done[idx] = self.pending.pop(idx)
 
 
 def run_worker(worker_id, vendors, in_q, out_q):
@@ -92,5 +101,6 @@ def run_worker(worker_id, vendors, in_q, out_q):
     for st in cells.values():                      # end of feed: close everything
         st.flush(10 ** 9)
 
-    result = {cid: st.done for cid, st in cells.items()}
-    out_q.put((worker_id, result, {"rows": rows, "duplicates": dups, "too_late": too_late}))
+    raw = {cid: st.done for cid, st in cells.items()}
+    clean = {cid: clean_cell(st.done, st.vendor) for cid, st in cells.items()}
+    out_q.put((worker_id, raw, clean, {"rows": rows, "duplicates": dups, "too_late": too_late}))
