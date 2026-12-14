@@ -83,3 +83,33 @@ def add_iso(incidents):
     for inc in incidents:
         inc["start_iso"], inc["end_iso"] = iso(inc["start"]), iso(inc["end"])
     return incidents
+
+
+def build_handover(summary, incidents, sleeping):
+    """Plain, rule-based handover note (always available, no AI needed)."""
+    def ist(epoch):
+        from datetime import timedelta
+        return (datetime.fromtimestamp(epoch, timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%d %b %H:%M")
+
+    unplanned = [i for i in incidents if not i["planned"]]
+    lines = []
+    lines.append(f"The network carried {summary['total_gb']:,.2f} GB over 48 hours "
+                 f"across 480 cells (mean PRB {summary['mean_prb']}%).")
+    if unplanned:
+        worst = max(unplanned, key=lambda i: (len(i["cells"]), i["minutes"]))
+        longest = max(unplanned, key=lambda i: i["minutes"])
+        lines.append(f"{len(unplanned)} unplanned incidents. Longest: site {longest['site']} "
+                     f"({longest['minutes']} min from {ist(longest['start'])} IST). "
+                     f"Widest: site {worst['site']} with {len(worst['cells'])} cells down.")
+    planned = [i for i in incidents if i["planned"]]
+    if planned:
+        lines.append(f"{len(planned)} outages were planned work inside approved windows "
+                     f"({', '.join(i['ticket'] for i in planned)}).")
+    if sleeping:
+        lines.append(f"{len(sleeping)} sleeping cells on day 2 - up but carrying nothing while busy yesterday: "
+                     + ", ".join(f"{s['cell_id']} ({s['minutes']} min)" for s in sleeping)
+                     + ". Suggest a remote reset and a check with the field team.")
+    if summary.get("late_rows"):
+        lines.append(f"Late collector data applied: {summary['late_rows']} rows "
+                     f"({summary['late_filled']} filled gaps, {summary['late_replaced']} replaced).")
+    return {"lines": lines}

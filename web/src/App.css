@@ -53,3 +53,16 @@ tr:hover td { background: #152130; }
 @media (max-width: 900px) {
   .cards, .evidence { grid-template-columns: repeat(2, 1fr); }
 }
+
+.mode { display: inline-block; margin-top: 8px; font-size: 12px; padding: 3px 10px; border-radius: 6px; background: #1f2a37; color: #b9c6d4; }
+.mode.changed { background: #4cc3e022; color: #4cc3e0; }
+.handover ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+.ai-btn { background: #b57cf2; color: #0b1118; border: 0; border-radius: 8px; padding: 7px 14px; font-weight: 600; }
+.ai-btn:disabled { opacity: .7; cursor: default; }
+.ai-note { margin-top: 12px; background: #0d151e; border: 1px solid #b57cf255; border-radius: 8px; padding: 12px 14px; }
+.ai-note pre { margin: 6px 0 0; white-space: pre-wrap; font-family: inherit; line-height: 1.6; }
+.ai-error { color: #f0a060; font-size: 13px; margin: 10px 0 0; }
+.sortable { cursor: pointer; text-decoration: underline dotted; }
+tr.clickable { cursor: pointer; }
+.focus { font-size: 13px; display: flex; align-items: center; gap: 10px; }
+.focus button { background: #1f2a37; color: #dbe4ee; border: 1px solid #2a3a4c; border-radius: 6px; padding: 4px 10px; }

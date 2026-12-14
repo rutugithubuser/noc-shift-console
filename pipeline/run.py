@@ -22,7 +22,7 @@ from .worker import run_worker, clean_cell, to_epoch, START
 from .loaders import load_cells, load_maintenance
 from .incidents import find_incidents
 from .sleeping import find_sleeping
-from .export import build_grid, build_traffic, suspect_series, add_iso
+from .export import build_grid, build_traffic, suspect_series, add_iso, build_handover
 from .metrics import compute_metrics
 
 log = get_logger()
@@ -124,8 +124,13 @@ def analyse_and_write(readings, cells, base):
     (OUT_DIR / "incidents.json").write_text(json.dumps(add_iso(incidents), indent=2))
     summary = {**base, **m, "clean_readings": clean, "incidents": len(incidents),
                "unplanned_incidents": len(unplanned), "min_down_intervals": config.MIN_DOWN_INTERVALS,
-               "sleeping_cells": [s["cell_id"] for s in sleeping]}
+               "sleeping_cells": [s["cell_id"] for s in sleeping],
+               "mode": "after change request" if base.get("late_rows") else "original rules"}
     (OUT_DIR / "summary.json").write_text(json.dumps(summary, indent=2))
+    (OUT_DIR / "handover.json").write_text(json.dumps(build_handover(summary, incidents, sleeping), indent=2))
+    ai_cache = OUT_DIR / "ai_summary.json"         # old AI note no longer matches the data
+    if ai_cache.exists():
+        ai_cache.unlink()
     log.info("console files written to %s", OUT_DIR)
 
 

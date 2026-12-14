@@ -45,6 +45,9 @@ npm install
 npm run dev                       # open http://localhost:5173
 ```
 
+Optional AI note: create a file `.env` in the repo root with `GEMINI_API_KEY=your_key` (it is git-ignored).
+Without it everything still works; only the "Write AI handover note" button shows a message.
+
 The console shows whatever the last pipeline run produced (after step 3 it shows the post-change data).
 Speed test: `python -m pipeline.run --workers 1` and `--workers 4` — the speed is printed and logged.
 
@@ -74,6 +77,7 @@ kpi_5min.csv --(line by line)--> main process --(batches, routed by site)--> N w
 | `pipeline/export.py` | JSON for the console (cell map, traffic series, evidence charts) |
 | `pipeline/logger.py` | logging to console and `out/pipeline.log` |
 | `api/app.py` | Flask API |
+| `api/ai.py` | optional Gemini handover note |
 | `web/src/` | React console |
 
 **Streaming + workers.** The main process reads one line at a time and sends rows in batches of 2,000 to a worker.
@@ -150,6 +154,23 @@ Full run on 278,895 rows, measured with `time.perf_counter` from opening the fil
 Measured on my Windows laptop. 4 workers is about 2.2× faster than 1. It is not 4× because one process still reads and parses the CSV
 and sends rows to the workers, and results have to be copied back between processes.
 
+## Console
+
+- **Overview:** a handover note ("what happened last night"), summary cards, network traffic chart with unplanned incidents marked, latest incidents.
+  A badge in the header says which run is on screen (original rules or after the change request).
+- **Incidents:** unplanned / planned / all, sortable by start or duration. Click a row to open it on the cell map.
+- **Cell map:** every cell × every 5-minute interval, coloured up / partly up / down / missing / sleeping / decommissioned.
+  Hover for cell, vendor, cluster, time (IST), status. An incident opened from the table shows its site's cells with the window outlined.
+- **Sleeping cells:** each suspect with its evidence and a chart of today's users vs the same time yesterday.
+
+## AI in the product
+
+The rule-based handover note is always shown. The **"Write AI handover note"** button asks Google Gemini
+(`api/ai.py`) to write the shift handover from the pipeline's results only (summary, incidents, sleeping cells —
+never the raw CSV). The prompt tells it not to invent numbers and to put urgent items first; temperature is low (0.2).
+The result is cached in `out/ai_summary.json` and deleted whenever the pipeline runs again, so it never describes old data.
+The key stays in `.env`, which is not committed. The answers A1–A7 do not depend on AI at all.
+
 ## Logging
 
 All steps log with timestamps and levels to the console and `out/pipeline.log`: rows read, duplicates, late rows,
@@ -160,7 +181,6 @@ speed, each answer, and files written. The API logs each request and warns if th
 - No database — the pipeline writes JSON files and the API serves them. Enough for one shift's data.
 - No live/real-time updates in the console — it shows the result of the last pipeline run.
 - No automated test suite — each answer was checked against an independent script instead.
-- No AI-generated summary in the console; AI was used as a coding assistant (see below).
 - Late-rows mode uses a pickle checkpoint, not a proper state store.
 - The sleeping-cell thresholds (30 min, 10 users) were chosen by looking at this dataset, not tuned on others.
 
