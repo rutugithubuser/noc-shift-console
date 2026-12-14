@@ -6,6 +6,8 @@ A streaming pipeline and web console for a mobile network operations centre.
 It reads 48 hours of 5-minute counters from 480 cells, cleans them, and shows the next shift
 what broke last night, how much traffic the network carried, and which cells look healthy but carry nothing.
 
+**Live demo:** https://noc-shift-console-itxd.onrender.com (free plan: the first load can take 30–50 seconds while it wakes up)
+
 ## Answers (from my dataset)
 
 | # | Question | Answer |
