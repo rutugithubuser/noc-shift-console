@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"   # override with GEMINI_MODEL in .env
 
 PROMPT = """You are the night-shift engineer at a mobile network operations centre writing the
 handover note for the next shift. Use ONLY the facts in the JSON below. Do not invent numbers.
