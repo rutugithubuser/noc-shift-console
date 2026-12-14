@@ -12,6 +12,8 @@ from multiprocessing import Process, Queue
 from .config import KPI_FILE, OUT_DIR, BATCH_SIZE
 from .logger import get_logger
 from .worker import run_worker
+from .loaders import load_cells
+from .metrics import compute_metrics
 
 log = get_logger()
 
@@ -22,10 +24,10 @@ def pick_worker(cell_id, n):
     return zlib.crc32(site.encode()) % n
 
 
-def stream_file(n_workers):
+def stream_file(n_workers, vendors):
     in_qs = [Queue(maxsize=50) for _ in range(n_workers)]
     out_q = Queue()
-    procs = [Process(target=run_worker, args=(i, in_qs[i], out_q), name=f"worker-{i}")
+    procs = [Process(target=run_worker, args=(i, vendors, in_qs[i], out_q), name=f"worker-{i}")
              for i in range(n_workers)]
     for p in procs:
         p.start()
@@ -65,7 +67,9 @@ def main():
 
     log.info("start: workers=%d file=%s", args.workers, KPI_FILE.name)
     t0 = time.perf_counter()
-    total, readings, stats = stream_file(args.workers)
+    cells = load_cells()
+    vendors = {cid: c["vendor"] for cid, c in cells.items()}
+    total, readings, stats = stream_file(args.workers, vendors)
     secs = time.perf_counter() - t0
 
     clean = sum(len(v) for v in readings.values())
@@ -73,8 +77,12 @@ def main():
     log.info("A1 clean readings=%d cells=%d", clean, len(readings))
     log.info("speed: %.0f rows/sec with %d workers (%.2fs)", total / secs, args.workers, secs)
 
+    m = compute_metrics(readings)
+    log.info("A2 total traffic=%.2f GB", m["total_gb"])
+    log.info("A4 mean PRB=%.2f %% (%d readings, %d empty skipped)", m["mean_prb"], m["prb_count"], m["prb_empty"])
+
     OUT_DIR.mkdir(exist_ok=True)
-    summary = {"workers": args.workers, "rows_read": total, "clean_readings": clean,
+    summary = {**m, "workers": args.workers, "rows_read": total, "clean_readings": clean,
                "duplicates": stats["duplicates"], "too_late": stats["too_late"],
                "seconds": round(secs, 2), "rows_per_sec": round(total / secs)}
     (OUT_DIR / "summary.json").write_text(json.dumps(summary, indent=2))
