@@ -5,22 +5,22 @@ R5  a cell incident = 2 or more DOWN intervals in a row;
     cell incidents on the same site that overlap in time are merged into one
 R6  planned = the whole incident sits inside a maintenance window of its site
 """
-from .config import INTERVAL_SEC
+from .config import INTERVAL_SEC, MIN_DOWN_INTERVALS
 from .worker import START
 
 
 def cell_incidents(intervals):
-    """Return [(first_idx, last_idx)] runs of >= 2 consecutive DOWN intervals."""
+    """Return [(first_idx, last_idx)] runs of >= MIN_DOWN_INTERVALS consecutive DOWN intervals."""
     runs, start, prev = [], None, None
     for idx in sorted(intervals):
         down = intervals[idx][0] == 0              # avail_sec == 0
         if down and start is not None and idx == prev + 1:
             prev = idx                             # run continues
             continue
-        if start is not None and prev - start + 1 >= 2:
+        if start is not None and prev - start + 1 >= MIN_DOWN_INTERVALS:
             runs.append((start, prev))             # close the previous run
         start, prev = (idx, idx) if down else (None, None)
-    if start is not None and prev - start + 1 >= 2:
+    if start is not None and prev - start + 1 >= MIN_DOWN_INTERVALS:
         runs.append((start, prev))
     return runs
 

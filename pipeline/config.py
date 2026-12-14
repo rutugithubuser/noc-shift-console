@@ -20,3 +20,14 @@ BATCH_SIZE = 2000                      # rows sent to a worker at a time
 # The data says otherwise: every CHARLIE value is 0-0.995, ALPHA/BRAVO go up to 99.5.
 # The data wins, so CHARLIE is the ratio vendor. (see README)
 PRB_RATIO_VENDORS = {"CHARLIE"}
+
+# R5: how many DOWN intervals in a row make an incident
+MIN_DOWN_INTERVALS = 2
+
+# Sleeping cell (our own method):
+# available + zero traffic + zero users for a long stretch, at a time of day
+# when the SAME cell was busy yesterday. Same-time comparison means a cell
+# that is quiet every night is NOT flagged.
+DAY_INTERVALS = 288                 # 24 h of 5-minute intervals
+SLEEP_MIN_INTERVALS = 6             # at least 30 minutes in a row
+SLEEP_MIN_USERS_YESTERDAY = 10      # yesterday's avg users in that stretch

@@ -14,6 +14,7 @@ from .logger import get_logger
 from .worker import run_worker
 from .loaders import load_cells, load_maintenance
 from .incidents import find_incidents
+from .sleeping import find_sleeping
 from .metrics import compute_metrics
 
 log = get_logger()
@@ -89,7 +90,12 @@ def main():
     m["incidents"] = len(incidents)
     m["unplanned_incidents"] = len(unplanned)
 
+    sleeping = find_sleeping(readings, cells)
+    log.info("A5 sleeping cells=%s", ",".join(s["cell_id"] for s in sleeping))
+    m["sleeping_cells"] = [s["cell_id"] for s in sleeping]
+
     OUT_DIR.mkdir(exist_ok=True)
+    (OUT_DIR / "sleeping.json").write_text(json.dumps(sleeping, indent=2))
     (OUT_DIR / "incidents.json").write_text(json.dumps(incidents, indent=2))
     summary = {**m, "workers": args.workers, "rows_read": total, "clean_readings": clean,
                "duplicates": stats["duplicates"], "too_late": stats["too_late"],
