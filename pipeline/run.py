@@ -12,7 +12,8 @@ from multiprocessing import Process, Queue
 from .config import KPI_FILE, OUT_DIR, BATCH_SIZE
 from .logger import get_logger
 from .worker import run_worker
-from .loaders import load_cells
+from .loaders import load_cells, load_maintenance
+from .incidents import find_incidents
 from .metrics import compute_metrics
 
 log = get_logger()
@@ -81,7 +82,15 @@ def main():
     log.info("A2 total traffic=%.2f GB", m["total_gb"])
     log.info("A4 mean PRB=%.2f %% (%d readings, %d empty skipped)", m["mean_prb"], m["prb_count"], m["prb_empty"])
 
+    incidents = find_incidents(readings, cells, load_maintenance())
+    unplanned = [i for i in incidents if not i["planned"]]
+    log.info("A3 incidents=%d unplanned=%d planned=%d",
+             len(incidents), len(unplanned), len(incidents) - len(unplanned))
+    m["incidents"] = len(incidents)
+    m["unplanned_incidents"] = len(unplanned)
+
     OUT_DIR.mkdir(exist_ok=True)
+    (OUT_DIR / "incidents.json").write_text(json.dumps(incidents, indent=2))
     summary = {**m, "workers": args.workers, "rows_read": total, "clean_readings": clean,
                "duplicates": stats["duplicates"], "too_late": stats["too_late"],
                "seconds": round(secs, 2), "rows_per_sec": round(total / secs)}
